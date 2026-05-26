@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backtest Report — NIFTY | Dhan Scalping Engine</title>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14; --surface: #161921; --surface2: #1e2330;
+    --accent: #6c63ff; --accent2: #00d4aa; --accent3: #ff6b6b;
+    --text: #e2e8f0; --text-muted: #64748b; --border: #2a3044;
+    --profit: #00d4aa; --loss: #ff6b6b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+  .header { background:linear-gradient(135deg,#1a1f35 0%,#0d0f14 100%);
+             border-bottom:1px solid var(--border); padding:28px 40px; }
+  .header h1 { font-size:1.8rem; font-weight:700; background:linear-gradient(90deg,#6c63ff,#00d4aa);
+                -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .header p  { color:var(--text-muted); margin-top:4px; font-size:0.9rem; }
+  .container { max-width:1400px; margin:0 auto; padding:32px 40px; }
+  .metrics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+                   gap:16px; margin-bottom:32px; }
+  .metric-card { background:var(--surface); border:1px solid var(--border); border-radius:12px;
+                  padding:20px 24px; transition:transform .2s; }
+  .metric-card:hover { transform:translateY(-2px); }
+  .metric-card .label { font-size:0.75rem; text-transform:uppercase; letter-spacing:.08em;
+                          color:var(--text-muted); margin-bottom:8px; }
+  .metric-card .value { font-size:1.6rem; font-weight:700; }
+  .metric-card .value.profit { color:var(--profit); }
+  .metric-card .value.loss   { color:var(--loss); }
+  .metric-card .value.neutral { color:var(--accent); }
+  .chart-grid { display:grid; grid-template-columns:2fr 1fr; gap:20px; margin-bottom:32px; }
+  .chart-box  { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .chart-box h2 { font-size:1rem; font-weight:600; margin-bottom:16px; color:var(--text-muted); }
+  .strat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+                  gap:16px; margin-bottom:32px; }
+  .strat-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .strat-card h3 { font-weight:600; margin-bottom:12px; color:var(--accent); }
+  .strat-stat { display:flex; justify-content:space-between; padding:6px 0;
+                  border-bottom:1px solid var(--border); font-size:0.875rem; }
+  .strat-stat:last-child { border-bottom:none; }
+  .table-section { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .table-section h2 { padding:20px 24px; font-size:1rem; border-bottom:1px solid var(--border); }
+  .table-wrap { overflow-x:auto; max-height:520px; }
+  table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+  thead th { background:var(--surface2); padding:12px 14px; text-align:left;
+               font-weight:600; color:var(--text-muted); position:sticky; top:0; z-index:1; }
+  tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
+  tbody tr:hover { background:var(--surface2); }
+  td { padding:10px 14px; }
+  .profit { color:var(--profit); font-weight:500; }
+  .loss   { color:var(--loss);   font-weight:500; }
+  .badge  { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.75rem;
+              font-weight:500; background:rgba(108,99,255,.15); color:var(--accent); }
+  .footer { text-align:center; padding:40px; color:var(--text-muted); font-size:0.8rem; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>📈 Dhan Scalping Engine — Backtest Report</h1>
+  <p>Symbol: <strong>NIFTY</strong> &nbsp;|&nbsp;
+     Strategies: <strong>ORB, VWAP, EMA, MEAN_REV, SQUEEZE, GAMMA_SQUEEZE</strong> &nbsp;|&nbsp;
+     Generated: 2026-05-23 19:23</p>
+</div>
+
+<div class="container">
+
+  <!-- Metrics Grid -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="label">Total P&amp;L</div>
+      <div class="value profit">
+        ₹314,379
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Total Trades</div>
+      <div class="value neutral">209</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Win Rate</div>
+      <div class="value profit">
+        63.2%
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Profit Factor</div>
+      <div class="value profit">
+        3.99x
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Sharpe Ratio</div>
+      <div class="value profit">
+        9.15
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Max Drawdown</div>
+      <div class="value loss">₹3,332
+        <span style="font-size:.9rem">(3.3%)</span>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="label">T1 Hit Rate</div>
+      <div class="value profit">35.9%</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">SL Hit Rate</div>
+      <div class="value loss">94.7%</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Avg Hold (bars)</div>
+      <div class="value neutral">5.0</div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="chart-grid">
+    <div class="chart-box">
+      <h2>Equity Curve</h2>
+      <div id="equity-chart" style="height:320px;"></div>
+    </div>
+    <div class="chart-box">
+      <h2>Daily P&amp;L</h2>
+      <div id="daily-chart" style="height:320px;"></div>
+    </div>
+  </div>
+
+  <!-- Strategy Charts -->
+  <div class="chart-grid" style="margin-bottom:32px;">
+    <div class="chart-box">
+      <h2>P&amp;L by Strategy</h2>
+      <div id="strat-pnl-chart" style="height:280px;"></div>
+    </div>
+    <div class="chart-box">
+      <h2>Win Rate by Strategy</h2>
+      <div id="strat-win-chart" style="height:280px;"></div>
+    </div>
+  </div>
+
+  <!-- Per-Strategy Cards -->
+  <div class="strat-grid">
+    
+    <div class="strat-card">
+      <h3>EMA</h3>
+      <div class="strat-stat"><span>Trades</span><span>43</span></div>
+      <div class="strat-stat"><span>P&L</span>
+        <span class="profit">₹91,817</span></div>
+      <div class="strat-stat"><span>Win Rate</span><span>72.1%</span></div>
+    </div>
+    <div class="strat-card">
+      <h3>GAMMA_SQUEEZE</h3>
+      <div class="strat-stat"><span>Trades</span><span>10</span></div>
+      <div class="strat-stat"><span>P&L</span>
+        <span class="profit">₹23,264</span></div>
+      <div class="strat-stat"><span>Win Rate</span><span>100.0%</span></div>
+    </div>
+    <div class="strat-card">
+      <h3>MEAN_REV</h3>
+      <div class="strat-stat"><span>Trades</span><span>19</span></div>
+      <div class="strat-stat"><span>P&L</span>
+        <span class="profit">₹16,410</span></div>
+      <div class="strat-stat"><span>Win Rate</span><span>57.9%</span></div>
+    </div>
+    <div class="strat-card">
+      <h3>VWAP</h3>
+      <div class="strat-stat"><span>Trades</span><span>120</span></div>
+      <div class="strat-stat"><span>P&L</span>
+        <span class="profit">₹166,680</span></div>
+      <div class="strat-stat"><span>Win Rate</span><span>57.5%</span></div>
+    </div>
+    <div class="strat-card">
+      <h3>ORB</h3>
+      <div class="strat-stat"><span>Trades</span><span>17</span></div>
+      <div class="strat-stat"><span>P&L</span>
+        <span class="profit">₹16,208</span></div>
+      <div class="strat-stat"><span>Win Rate</span><span>64.7%</span></div>
+    </div>
+  </div>
+
+  <!-- Trade Table -->
+  <div class="table-section">
+    <h2>📋 Trade Log (209 trades)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Strategy</th><th>Dir</th><th>Regime</th>
+            <th>Entry Time</th><th>Exit Time</th>
+            <th>Entry ₹</th><th>Exit ₹</th>
+            <th>P&L</th><th>Exit Reason</th><th>Bars</th><th>T1</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-22 14:04</td>
+            <td>2026-05-22 14:18</td>
+            <td>₹127.45</td>
+            <td>₹161.85</td>
+            <td class="profit">₹6,708.29</td>
+            <td>tsl_phase6</td>
+            <td>14</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-22 12:30</td>
+            <td>2026-05-22 12:38</td>
+            <td>₹128.68</td>
+            <td>₹122.52</td>
+            <td class="loss">₹-2,802.80</td>
+            <td>hard_sl</td>
+            <td>8</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-22 11:32</td>
+            <td>2026-05-22 11:34</td>
+            <td>₹162.54</td>
+            <td>₹154.58</td>
+            <td class="loss">₹-2,587.00</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-22 11:27</td>
+            <td>2026-05-22 11:32</td>
+            <td>₹158.09</td>
+            <td>₹150.37</td>
+            <td class="loss">₹-1,505.40</td>
+            <td>hard_sl</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-22 11:26</td>
+            <td>2026-05-22 11:32</td>
+            <td>₹158.31</td>
+            <td>₹150.55</td>
+            <td class="loss">₹-1,008.80</td>
+            <td>hard_sl</td>
+            <td>6</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-22 11:23</td>
+            <td>2026-05-22 11:27</td>
+            <td>₹155.54</td>
+            <td>₹158.64</td>
+            <td class="profit">₹1,209.31</td>
+            <td>tsl_phase1</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-22 11:00</td>
+            <td>2026-05-22 11:03</td>
+            <td>₹103.55</td>
+            <td>₹98.92</td>
+            <td class="loss">₹-3,009.50</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-22 09:34</td>
+            <td>2026-05-22 09:38</td>
+            <td>₹164.85</td>
+            <td>₹168.14</td>
+            <td class="profit">₹1,281.93</td>
+            <td>tsl_phase1</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-22 09:19</td>
+            <td>2026-05-22 09:22</td>
+            <td>₹170.83</td>
+            <td>₹208.40</td>
+            <td class="profit">₹4,884.44</td>
+            <td>tsl_phase5</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-21 13:30</td>
+            <td>2026-05-21 13:33</td>
+            <td>₹163.87</td>
+            <td>₹156.82</td>
+            <td class="loss">₹-3,207.75</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-21 11:10</td>
+            <td>2026-05-21 11:16</td>
+            <td>₹120.22</td>
+            <td>₹115.33</td>
+            <td class="loss">₹-2,860.65</td>
+            <td>hard_sl</td>
+            <td>6</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-21 10:47</td>
+            <td>2026-05-21 10:48</td>
+            <td>₹174.13</td>
+            <td>₹166.64</td>
+            <td class="loss">₹-2,434.25</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-21 09:59</td>
+            <td>2026-05-21 10:12</td>
+            <td>₹161.13</td>
+            <td>₹196.57</td>
+            <td class="profit">₹6,910.53</td>
+            <td>tsl_phase5</td>
+            <td>13</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-21 09:58</td>
+            <td>2026-05-21 10:12</td>
+            <td>₹168.58</td>
+            <td>₹214.09</td>
+            <td class="profit">₹8,873.79</td>
+            <td>tsl_phase6</td>
+            <td>14</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-21 09:46</td>
+            <td>2026-05-21 09:48</td>
+            <td>₹161.81</td>
+            <td>₹154.57</td>
+            <td class="loss">₹-2,353.00</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-21 09:32</td>
+            <td>2026-05-21 09:34</td>
+            <td>₹244.05</td>
+            <td>₹233.49</td>
+            <td class="loss">₹-2,745.60</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-20 14:39</td>
+            <td>2026-05-20 14:47</td>
+            <td>₹137.16</td>
+            <td>₹153.61</td>
+            <td class="profit">₹8,553.58</td>
+            <td>tsl_phase3</td>
+            <td>8</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-20 12:33</td>
+            <td>2026-05-20 12:40</td>
+            <td>₹181.33</td>
+            <td>₹173.99</td>
+            <td class="loss">₹-2,385.50</td>
+            <td>hard_sl</td>
+            <td>7</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-20 11:10</td>
+            <td>2026-05-20 11:16</td>
+            <td>₹109.18</td>
+            <td>₹111.35</td>
+            <td class="profit">₹1,412.84</td>
+            <td>tsl_phase1</td>
+            <td>6</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-20 10:28</td>
+            <td>2026-05-20 10:37</td>
+            <td>₹207.13</td>
+            <td>₹242.33</td>
+            <td class="profit">₹11,440.68</td>
+            <td>tsl_phase4</td>
+            <td>9</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-20 10:23</td>
+            <td>2026-05-20 10:24</td>
+            <td>₹204.86</td>
+            <td>₹196.75</td>
+            <td class="loss">₹-2,108.60</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-20 10:06</td>
+            <td>2026-05-20 10:09</td>
+            <td>₹219.93</td>
+            <td>₹211.23</td>
+            <td class="loss">₹-2,262.00</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-20 09:31</td>
+            <td>2026-05-20 09:36</td>
+            <td>₹253.52</td>
+            <td>₹271.26</td>
+            <td class="profit">₹3,458.60</td>
+            <td>tsl_phase2</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>GAMMA_SQUEEZE</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 15:10</td>
+            <td>2026-05-19 15:20</td>
+            <td>₹21.52</td>
+            <td>₹64.26</td>
+            <td class="profit">₹2,778.10</td>
+            <td>hard_exit_time</td>
+            <td>10</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>GAMMA_SQUEEZE</td>
+            <td>PE</td>
+            <td>LOW</td>
+            <td>2026-05-19 14:43</td>
+            <td>2026-05-19 14:45</td>
+            <td>₹10.76</td>
+            <td>₹37.66</td>
+            <td class="profit">₹1,748.50</td>
+            <td>t2_target</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 14:22</td>
+            <td>2026-05-19 14:27</td>
+            <td>₹37.73</td>
+            <td>₹79.98</td>
+            <td class="profit">₹5,492.19</td>
+            <td>tsl_phase23</td>
+            <td>5</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 14:15</td>
+            <td>2026-05-19 14:18</td>
+            <td>₹31.36</td>
+            <td>₹79.02</td>
+            <td class="profit">₹6,195.44</td>
+            <td>tsl_phase31</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 14:04</td>
+            <td>2026-05-19 14:07</td>
+            <td>₹37.32</td>
+            <td>₹80.97</td>
+            <td class="profit">₹2,837.54</td>
+            <td>tsl_phase24</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>GAMMA_SQUEEZE</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 14:04</td>
+            <td>2026-05-19 14:14</td>
+            <td>₹20.27</td>
+            <td>₹60.72</td>
+            <td class="profit">₹2,629.25</td>
+            <td>max_hold</td>
+            <td>10</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>GAMMA_SQUEEZE</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 13:36</td>
+            <td>2026-05-19 13:38</td>
+            <td>₹15.34</td>
+            <td>₹53.69</td>
+            <td class="profit">₹2,492.75</td>
+            <td>t2_target</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 13:36</td>
+            <td>2026-05-19 13:44</td>
+            <td>₹33.51</td>
+            <td>₹92.81</td>
+            <td class="profit">₹7,709.35</td>
+            <td>tsl_phase36</td>
+            <td>8</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 13:36</td>
+            <td>2026-05-19 13:44</td>
+            <td>₹33.51</td>
+            <td>₹92.81</td>
+            <td class="profit">₹3,854.68</td>
+            <td>tsl_phase36</td>
+            <td>8</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 13:18</td>
+            <td>2026-05-19 13:22</td>
+            <td>₹40.88</td>
+            <td>₹90.74</td>
+            <td class="profit">₹3,241.13</td>
+            <td>tsl_phase25</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 13:18</td>
+            <td>2026-05-19 13:22</td>
+            <td>₹40.88</td>
+            <td>₹90.74</td>
+            <td class="profit">₹3,241.13</td>
+            <td>tsl_phase25</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 13:08</td>
+            <td>2026-05-19 13:13</td>
+            <td>₹28.30</td>
+            <td>₹69.89</td>
+            <td class="profit">₹5,406.83</td>
+            <td>tsl_phase30</td>
+            <td>5</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 13:02</td>
+            <td>2026-05-19 13:06</td>
+            <td>₹24.28</td>
+            <td>₹51.46</td>
+            <td class="profit">₹3,533.87</td>
+            <td>tsl_phase23</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 12:55</td>
+            <td>2026-05-19 12:58</td>
+            <td>₹22.92</td>
+            <td>₹55.46</td>
+            <td class="profit">₹6,344.60</td>
+            <td>tsl_phase29</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>LOW</td>
+            <td>2026-05-19 12:50</td>
+            <td>2026-05-19 12:55</td>
+            <td>₹21.16</td>
+            <td>₹54.37</td>
+            <td class="profit">₹6,476.18</td>
+            <td>tsl_phase32</td>
+            <td>5</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 12:11</td>
+            <td>2026-05-19 12:15</td>
+            <td>₹39.12</td>
+            <td>₹77.06</td>
+            <td class="profit">₹4,931.73</td>
+            <td>tsl_phase20</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 11:40</td>
+            <td>2026-05-19 11:44</td>
+            <td>₹33.65</td>
+            <td>₹86.47</td>
+            <td class="profit">₹6,866.66</td>
+            <td>tsl_phase32</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 11:40</td>
+            <td>2026-05-19 11:44</td>
+            <td>₹33.65</td>
+            <td>₹86.47</td>
+            <td class="profit">₹3,433.33</td>
+            <td>tsl_phase32</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 11:29</td>
+            <td>2026-05-19 11:32</td>
+            <td>₹28.04</td>
+            <td>₹62.24</td>
+            <td class="profit">₹4,445.84</td>
+            <td>tsl_phase25</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 11:14</td>
+            <td>2026-05-19 11:17</td>
+            <td>₹40.57</td>
+            <td>₹81.94</td>
+            <td class="profit">₹5,378.28</td>
+            <td>tsl_phase21</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 11:10</td>
+            <td>2026-05-19 11:12</td>
+            <td>₹26.50</td>
+            <td>₹62.80</td>
+            <td class="profit">₹7,077.52</td>
+            <td>tsl_phase28</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-19 10:12</td>
+            <td>2026-05-19 10:14</td>
+            <td>₹52.37</td>
+            <td>₹116.25</td>
+            <td class="profit">₹4,152.29</td>
+            <td>tsl_phase25</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-19 10:01</td>
+            <td>2026-05-19 10:03</td>
+            <td>₹46.55</td>
+            <td>₹107.99</td>
+            <td class="profit">₹3,993.34</td>
+            <td>tsl_phase27</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-19 09:48</td>
+            <td>2026-05-19 09:50</td>
+            <td>₹64.84</td>
+            <td>₹124.48</td>
+            <td class="profit">₹3,876.78</td>
+            <td>tsl_phase19</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-19 09:43</td>
+            <td>2026-05-19 09:46</td>
+            <td>₹63.55</td>
+            <td>₹131.54</td>
+            <td class="profit">₹4,419.25</td>
+            <td>tsl_phase22</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-19 09:40</td>
+            <td>2026-05-19 09:46</td>
+            <td>₹48.54</td>
+            <td>₹132.02</td>
+            <td class="profit">₹5,426.12</td>
+            <td>tsl_phase35</td>
+            <td>6</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-19 09:33</td>
+            <td>2026-05-19 09:37</td>
+            <td>₹48.87</td>
+            <td>₹125.59</td>
+            <td class="profit">₹4,986.53</td>
+            <td>tsl_phase32</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-18 13:46</td>
+            <td>2026-05-18 13:57</td>
+            <td>₹80.31</td>
+            <td>₹97.97</td>
+            <td class="profit">₹3,443.35</td>
+            <td>tsl_phase5</td>
+            <td>11</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-18 12:10</td>
+            <td>2026-05-18 12:13</td>
+            <td>₹67.33</td>
+            <td>₹68.67</td>
+            <td class="profit">₹347.52</td>
+            <td>tsl_phase1</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-18 11:04</td>
+            <td>2026-05-18 11:06</td>
+            <td>₹56.39</td>
+            <td>₹51.50</td>
+            <td class="loss">₹-1,907.10</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-18 10:46</td>
+            <td>2026-05-18 10:48</td>
+            <td>₹105.97</td>
+            <td>₹95.50</td>
+            <td class="loss">₹-1,361.10</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-18 10:34</td>
+            <td>2026-05-18 10:43</td>
+            <td>₹87.54</td>
+            <td>₹106.79</td>
+            <td class="profit">₹3,753.52</td>
+            <td>tsl_phase5</td>
+            <td>9</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-18 10:17</td>
+            <td>2026-05-18 10:22</td>
+            <td>₹70.96</td>
+            <td>₹63.94</td>
+            <td class="loss">₹-1,825.20</td>
+            <td>hard_sl</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-18 09:48</td>
+            <td>2026-05-18 09:56</td>
+            <td>₹98.67</td>
+            <td>₹89.17</td>
+            <td class="loss">₹-1,852.50</td>
+            <td>hard_sl</td>
+            <td>8</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-15 13:36</td>
+            <td>2026-05-15 13:41</td>
+            <td>₹160.82</td>
+            <td>₹180.11</td>
+            <td class="profit">₹3,761.24</td>
+            <td>tsl_phase3</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-15 13:27</td>
+            <td>2026-05-15 13:28</td>
+            <td>₹134.26</td>
+            <td>₹127.74</td>
+            <td class="loss">₹-2,119.00</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-15 12:44</td>
+            <td>2026-05-15 12:47</td>
+            <td>₹114.89</td>
+            <td>₹117.18</td>
+            <td class="profit">₹743.53</td>
+            <td>tsl_phase1</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-15 12:11</td>
+            <td>2026-05-15 12:14</td>
+            <td>₹132.74</td>
+            <td>₹126.16</td>
+            <td class="loss">₹-1,710.80</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-15 12:06</td>
+            <td>2026-05-15 12:08</td>
+            <td>₹157.23</td>
+            <td>₹149.51</td>
+            <td class="loss">₹-1,505.40</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-15 12:01</td>
+            <td>2026-05-15 12:05</td>
+            <td>₹102.81</td>
+            <td>₹104.86</td>
+            <td class="profit">₹798.02</td>
+            <td>tsl_phase1</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-15 11:04</td>
+            <td>2026-05-15 11:19</td>
+            <td>₹163.96</td>
+            <td>₹253.59</td>
+            <td class="profit">₹5,825.95</td>
+            <td>max_hold</td>
+            <td>15</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-15 10:41</td>
+            <td>2026-05-15 10:53</td>
+            <td>₹180.17</td>
+            <td>₹219.80</td>
+            <td class="profit">₹2,575.78</td>
+            <td>tsl_phase5</td>
+            <td>12</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-15 09:43</td>
+            <td>2026-05-15 09:45</td>
+            <td>₹218.87</td>
+            <td>₹208.20</td>
+            <td class="loss">₹-2,080.65</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-15 09:34</td>
+            <td>2026-05-15 09:36</td>
+            <td>₹289.01</td>
+            <td>₹275.39</td>
+            <td class="loss">₹-1,770.60</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-15 09:19</td>
+            <td>2026-05-15 09:20</td>
+            <td>₹422.83</td>
+            <td>₹402.77</td>
+            <td class="loss">₹-1,303.90</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-14 12:44</td>
+            <td>2026-05-14 12:53</td>
+            <td>₹188.03</td>
+            <td>₹229.39</td>
+            <td class="profit">₹8,064.54</td>
+            <td>tsl_phase5</td>
+            <td>9</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-14 11:20</td>
+            <td>2026-05-14 11:25</td>
+            <td>₹187.11</td>
+            <td>₹209.55</td>
+            <td class="profit">₹2,917.62</td>
+            <td>tsl_phase3</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-14 11:06</td>
+            <td>2026-05-14 11:12</td>
+            <td>₹128.51</td>
+            <td>₹137.50</td>
+            <td class="profit">₹2,920.35</td>
+            <td>tsl_phase2</td>
+            <td>6</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-14 10:39</td>
+            <td>2026-05-14 10:53</td>
+            <td>₹160.91</td>
+            <td>₹220.44</td>
+            <td class="profit">₹3,869.24</td>
+            <td>tsl_phase8</td>
+            <td>14</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-14 10:34</td>
+            <td>2026-05-14 10:37</td>
+            <td>₹163.78</td>
+            <td>₹156.50</td>
+            <td class="loss">₹-1,419.60</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-14 09:53</td>
+            <td>2026-05-14 10:01</td>
+            <td>₹184.82</td>
+            <td>₹206.99</td>
+            <td class="profit">₹5,763.78</td>
+            <td>tsl_phase3</td>
+            <td>8</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-14 09:36</td>
+            <td>2026-05-14 09:43</td>
+            <td>₹203.57</td>
+            <td>₹194.75</td>
+            <td class="loss">₹-1,146.60</td>
+            <td>hard_sl</td>
+            <td>7</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-13 13:32</td>
+            <td>2026-05-13 13:42</td>
+            <td>₹229.34</td>
+            <td>₹245.38</td>
+            <td class="profit">₹3,128.54</td>
+            <td>tsl_phase2</td>
+            <td>10</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-13 12:41</td>
+            <td>2026-05-13 12:49</td>
+            <td>₹186.84</td>
+            <td>₹209.25</td>
+            <td class="profit">₹4,370.11</td>
+            <td>tsl_phase3</td>
+            <td>8</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-13 11:30</td>
+            <td>2026-05-13 11:31</td>
+            <td>₹138.33</td>
+            <td>₹133.28</td>
+            <td class="loss">₹-1,641.25</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-13 11:12</td>
+            <td>2026-05-13 11:14</td>
+            <td>₹251.81</td>
+            <td>₹242.15</td>
+            <td class="loss">₹-1,255.80</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-13 10:58</td>
+            <td>2026-05-13 11:07</td>
+            <td>₹242.93</td>
+            <td>₹247.78</td>
+            <td class="profit">₹630.32</td>
+            <td>tsl_phase1</td>
+            <td>9</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-13 09:59</td>
+            <td>2026-05-13 10:09</td>
+            <td>₹310.71</td>
+            <td>₹316.91</td>
+            <td class="profit">₹806.55</td>
+            <td>tsl_phase1</td>
+            <td>10</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-13 09:53</td>
+            <td>2026-05-13 09:57</td>
+            <td>₹303.58</td>
+            <td>₹291.15</td>
+            <td class="loss">₹-1,615.90</td>
+            <td>hard_sl</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-13 09:32</td>
+            <td>2026-05-13 09:42</td>
+            <td>₹358.63</td>
+            <td>₹365.79</td>
+            <td class="profit">₹931.14</td>
+            <td>tsl_phase1</td>
+            <td>10</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-13 09:28</td>
+            <td>2026-05-13 09:30</td>
+            <td>₹375.34</td>
+            <td>₹360.81</td>
+            <td class="loss">₹-1,888.90</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-13 09:23</td>
+            <td>2026-05-13 09:24</td>
+            <td>₹380.43</td>
+            <td>₹364.78</td>
+            <td class="loss">₹-1,017.25</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>GAMMA_SQUEEZE</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-12 14:55</td>
+            <td>2026-05-12 14:57</td>
+            <td>₹17.25</td>
+            <td>₹60.38</td>
+            <td class="profit">₹2,803.45</td>
+            <td>t2_target</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>GAMMA_SQUEEZE</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-12 14:24</td>
+            <td>2026-05-12 14:34</td>
+            <td>₹13.45</td>
+            <td>₹35.29</td>
+            <td class="profit">₹1,419.60</td>
+            <td>max_hold</td>
+            <td>10</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-12 13:08</td>
+            <td>2026-05-12 13:10</td>
+            <td>₹33.35</td>
+            <td>₹64.02</td>
+            <td class="profit">₹3,987.36</td>
+            <td>tsl_phase19</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-12 11:48</td>
+            <td>2026-05-12 11:52</td>
+            <td>₹39.11</td>
+            <td>₹80.95</td>
+            <td class="profit">₹2,719.45</td>
+            <td>tsl_phase22</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-12 11:00</td>
+            <td>2026-05-12 11:03</td>
+            <td>₹16.67</td>
+            <td>₹50.33</td>
+            <td class="profit">₹6,564.36</td>
+            <td>tsl_phase41</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-12 10:27</td>
+            <td>2026-05-12 10:31</td>
+            <td>₹40.71</td>
+            <td>₹84.26</td>
+            <td class="profit">₹2,830.73</td>
+            <td>tsl_phase22</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-12 10:24</td>
+            <td>2026-05-12 10:31</td>
+            <td>₹34.63</td>
+            <td>₹83.79</td>
+            <td class="profit">₹3,195.70</td>
+            <td>tsl_phase29</td>
+            <td>7</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-12 10:22</td>
+            <td>2026-05-12 10:26</td>
+            <td>₹23.46</td>
+            <td>₹69.67</td>
+            <td class="profit">₹6,006.81</td>
+            <td>tsl_phase40</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-12 10:17</td>
+            <td>2026-05-12 10:19</td>
+            <td>₹39.53</td>
+            <td>₹77.86</td>
+            <td class="profit">₹2,491.72</td>
+            <td>tsl_phase20</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-12 09:18</td>
+            <td>2026-05-12 09:21</td>
+            <td>₹73.21</td>
+            <td>₹155.20</td>
+            <td class="profit">₹5,329.04</td>
+            <td>tsl_phase23</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-11 14:39</td>
+            <td>2026-05-11 14:41</td>
+            <td>₹63.84</td>
+            <td>₹57.38</td>
+            <td class="loss">₹-1,259.70</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-11 13:07</td>
+            <td>2026-05-11 13:11</td>
+            <td>₹89.16</td>
+            <td>₹104.31</td>
+            <td class="profit">₹1,969.14</td>
+            <td>tsl_phase4</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-11 12:38</td>
+            <td>2026-05-11 12:42</td>
+            <td>₹65.65</td>
+            <td>₹59.15</td>
+            <td class="loss">₹-1,267.50</td>
+            <td>hard_sl</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-11 12:17</td>
+            <td>2026-05-11 12:26</td>
+            <td>₹63.48</td>
+            <td>₹57.27</td>
+            <td class="loss">₹-1,614.60</td>
+            <td>hard_sl</td>
+            <td>9</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-11 11:05</td>
+            <td>2026-05-11 11:14</td>
+            <td>₹74.54</td>
+            <td>₹90.93</td>
+            <td class="profit">₹1,065.27</td>
+            <td>tsl_phase5</td>
+            <td>9</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-11 11:04</td>
+            <td>2026-05-11 11:09</td>
+            <td>₹43.03</td>
+            <td>₹46.03</td>
+            <td class="profit">₹1,170.82</td>
+            <td>tsl_phase2</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-11 09:36</td>
+            <td>2026-05-11 09:41</td>
+            <td>₹102.97</td>
+            <td>₹93.13</td>
+            <td class="loss">₹-639.60</td>
+            <td>hard_sl</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-11 09:32</td>
+            <td>2026-05-11 09:41</td>
+            <td>₹107.86</td>
+            <td>₹120.79</td>
+            <td class="profit">₹1,681.32</td>
+            <td>tsl_phase3</td>
+            <td>9</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-11 09:27</td>
+            <td>2026-05-11 09:30</td>
+            <td>₹118.96</td>
+            <td>₹106.99</td>
+            <td class="loss">₹-1,556.10</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 14:32</td>
+            <td>2026-05-08 14:42</td>
+            <td>₹135.13</td>
+            <td>₹164.85</td>
+            <td class="profit">₹1,931.71</td>
+            <td>tsl_phase5</td>
+            <td>10</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 13:35</td>
+            <td>2026-05-08 13:42</td>
+            <td>₹140.95</td>
+            <td>₹164.90</td>
+            <td class="profit">₹4,670.54</td>
+            <td>tsl_phase4</td>
+            <td>7</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 13:28</td>
+            <td>2026-05-08 13:35</td>
+            <td>₹133.06</td>
+            <td>₹142.36</td>
+            <td class="profit">₹1,814.32</td>
+            <td>tsl_phase2</td>
+            <td>7</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 12:32</td>
+            <td>2026-05-08 12:35</td>
+            <td>₹138.37</td>
+            <td>₹131.85</td>
+            <td class="loss">₹-1,695.20</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 12:27</td>
+            <td>2026-05-08 12:30</td>
+            <td>₹139.41</td>
+            <td>₹132.67</td>
+            <td class="loss">₹-1,314.30</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 12:27</td>
+            <td>2026-05-08 12:30</td>
+            <td>₹139.41</td>
+            <td>₹132.67</td>
+            <td class="loss">₹-876.20</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>LOW</td>
+            <td>2026-05-08 12:01</td>
+            <td>2026-05-08 12:15</td>
+            <td>₹119.00</td>
+            <td>₹151.12</td>
+            <td class="profit">₹2,087.80</td>
+            <td>tsl_phase6</td>
+            <td>14</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>LOW</td>
+            <td>2026-05-08 11:55</td>
+            <td>2026-05-08 11:58</td>
+            <td>₹94.40</td>
+            <td>₹89.70</td>
+            <td class="loss">₹-1,222.00</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 11:49</td>
+            <td>2026-05-08 11:50</td>
+            <td>₹104.65</td>
+            <td>₹99.48</td>
+            <td class="loss">₹-1,344.20</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 11:39</td>
+            <td>2026-05-08 11:46</td>
+            <td>₹135.24</td>
+            <td>₹128.67</td>
+            <td class="loss">₹-1,281.15</td>
+            <td>hard_sl</td>
+            <td>7</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 11:33</td>
+            <td>2026-05-08 11:37</td>
+            <td>₹128.27</td>
+            <td>₹137.24</td>
+            <td class="profit">₹1,748.94</td>
+            <td>tsl_phase2</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 11:26</td>
+            <td>2026-05-08 11:28</td>
+            <td>₹163.67</td>
+            <td>₹155.81</td>
+            <td class="loss">₹-1,021.80</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 11:02</td>
+            <td>2026-05-08 11:03</td>
+            <td>₹107.59</td>
+            <td>₹102.76</td>
+            <td class="loss">₹-1,255.80</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 10:14</td>
+            <td>2026-05-08 10:20</td>
+            <td>₹141.15</td>
+            <td>₹172.19</td>
+            <td class="profit">₹2,017.80</td>
+            <td>tsl_phase5</td>
+            <td>6</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 10:08</td>
+            <td>2026-05-08 10:20</td>
+            <td>₹115.67</td>
+            <td>₹181.59</td>
+            <td class="profit">₹4,284.92</td>
+            <td>tsl_phase12</td>
+            <td>12</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-08 09:54</td>
+            <td>2026-05-08 09:59</td>
+            <td>₹169.19</td>
+            <td>₹160.71</td>
+            <td class="loss">₹-551.20</td>
+            <td>hard_sl</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-08 09:45</td>
+            <td>2026-05-08 09:56</td>
+            <td>₹150.90</td>
+            <td>₹161.45</td>
+            <td class="profit">₹2,743.78</td>
+            <td>tsl_phase2</td>
+            <td>11</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-08 09:33</td>
+            <td>2026-05-08 09:37</td>
+            <td>₹225.36</td>
+            <td>₹214.70</td>
+            <td class="loss">₹-1,385.80</td>
+            <td>hard_sl</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-08 09:18</td>
+            <td>2026-05-08 09:19</td>
+            <td>₹278.48</td>
+            <td>₹265.14</td>
+            <td class="loss">₹-867.10</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>LOW</td>
+            <td>2026-05-07 14:25</td>
+            <td>2026-05-07 14:39</td>
+            <td>₹124.23</td>
+            <td>₹157.76</td>
+            <td class="profit">₹2,179.59</td>
+            <td>tsl_phase6</td>
+            <td>14</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 14:09</td>
+            <td>2026-05-07 14:10</td>
+            <td>₹120.12</td>
+            <td>₹114.78</td>
+            <td class="loss">₹-1,041.30</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 14:02</td>
+            <td>2026-05-07 14:06</td>
+            <td>₹139.24</td>
+            <td>₹148.98</td>
+            <td class="profit">₹1,898.68</td>
+            <td>tsl_phase2</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 13:18</td>
+            <td>2026-05-07 13:27</td>
+            <td>₹219.33</td>
+            <td>₹223.71</td>
+            <td class="profit">₹568.96</td>
+            <td>tsl_phase1</td>
+            <td>9</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 12:38</td>
+            <td>2026-05-07 12:52</td>
+            <td>₹251.61</td>
+            <td>₹344.70</td>
+            <td class="profit">₹6,050.57</td>
+            <td>tsl_phase8</td>
+            <td>14</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 12:32</td>
+            <td>2026-05-07 12:43</td>
+            <td>₹145.68</td>
+            <td>₹279.70</td>
+            <td class="profit">₹8,711.01</td>
+            <td>tsl_phase19</td>
+            <td>11</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 12:00</td>
+            <td>2026-05-07 12:05</td>
+            <td>₹170.41</td>
+            <td>₹173.81</td>
+            <td class="profit">₹662.65</td>
+            <td>tsl_phase1</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 11:03</td>
+            <td>2026-05-07 11:04</td>
+            <td>₹117.71</td>
+            <td>₹112.89</td>
+            <td class="loss">₹-1,253.20</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 10:56</td>
+            <td>2026-05-07 11:02</td>
+            <td>₹183.11</td>
+            <td>₹186.76</td>
+            <td class="profit">₹474.79</td>
+            <td>tsl_phase1</td>
+            <td>6</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 10:50</td>
+            <td>2026-05-07 10:55</td>
+            <td>₹174.38</td>
+            <td>₹177.86</td>
+            <td class="profit">₹678.13</td>
+            <td>tsl_phase1</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 10:23</td>
+            <td>2026-05-07 10:29</td>
+            <td>₹144.83</td>
+            <td>₹138.63</td>
+            <td class="loss">₹-1,209.00</td>
+            <td>hard_sl</td>
+            <td>6</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-07 10:07</td>
+            <td>2026-05-07 10:10</td>
+            <td>₹218.66</td>
+            <td>₹209.44</td>
+            <td class="loss">₹-1,198.60</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-07 10:07</td>
+            <td>2026-05-07 10:10</td>
+            <td>₹218.66</td>
+            <td>₹209.44</td>
+            <td class="loss">₹-599.30</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-07 09:53</td>
+            <td>2026-05-07 10:02</td>
+            <td>₹207.01</td>
+            <td>₹242.19</td>
+            <td class="profit">₹4,573.62</td>
+            <td>tsl_phase4</td>
+            <td>9</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-07 09:29</td>
+            <td>2026-05-07 09:30</td>
+            <td>₹276.13</td>
+            <td>₹264.31</td>
+            <td class="loss">₹-768.30</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-07 09:24</td>
+            <td>2026-05-07 09:29</td>
+            <td>₹267.18</td>
+            <td>₹255.21</td>
+            <td class="loss">₹-778.05</td>
+            <td>hard_sl</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-06 13:48</td>
+            <td>2026-05-06 13:55</td>
+            <td>₹180.25</td>
+            <td>₹173.22</td>
+            <td class="loss">₹-1,370.85</td>
+            <td>hard_sl</td>
+            <td>7</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-06 13:42</td>
+            <td>2026-05-06 13:46</td>
+            <td>₹160.28</td>
+            <td>₹163.48</td>
+            <td class="profit">₹623.14</td>
+            <td>tsl_phase1</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-06 13:37</td>
+            <td>2026-05-06 13:38</td>
+            <td>₹166.08</td>
+            <td>₹159.33</td>
+            <td class="loss">₹-1,316.25</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-06 11:37</td>
+            <td>2026-05-06 11:50</td>
+            <td>₹162.55</td>
+            <td>₹165.79</td>
+            <td class="profit">₹632.00</td>
+            <td>tsl_phase1</td>
+            <td>13</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-06 11:01</td>
+            <td>2026-05-06 11:05</td>
+            <td>₹126.57</td>
+            <td>₹129.09</td>
+            <td class="profit">₹655.56</td>
+            <td>tsl_phase1</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-06 10:30</td>
+            <td>2026-05-06 10:32</td>
+            <td>₹161.39</td>
+            <td>₹154.93</td>
+            <td class="loss">₹-1,259.70</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-06 09:35</td>
+            <td>2026-05-06 09:37</td>
+            <td>₹253.09</td>
+            <td>₹243.12</td>
+            <td class="loss">₹-1,296.10</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>GAMMA_SQUEEZE</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-05 14:53</td>
+            <td>2026-05-05 14:57</td>
+            <td>₹18.22</td>
+            <td>₹63.77</td>
+            <td class="profit">₹2,960.75</td>
+            <td>t2_target</td>
+            <td>4</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-05 14:43</td>
+            <td>2026-05-05 14:48</td>
+            <td>₹40.95</td>
+            <td>₹78.61</td>
+            <td class="profit">₹2,448.16</td>
+            <td>tsl_phase19</td>
+            <td>5</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>GAMMA_SQUEEZE</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-05 14:08</td>
+            <td>2026-05-05 14:18</td>
+            <td>₹17.47</td>
+            <td>₹47.23</td>
+            <td class="profit">₹1,934.40</td>
+            <td>max_hold</td>
+            <td>10</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-05 14:01</td>
+            <td>2026-05-05 14:07</td>
+            <td>₹46.94</td>
+            <td>₹87.77</td>
+            <td class="profit">₹2,653.81</td>
+            <td>tsl_phase18</td>
+            <td>6</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-05 12:47</td>
+            <td>2026-05-05 12:50</td>
+            <td>₹25.77</td>
+            <td>₹63.64</td>
+            <td class="profit">₹2,461.67</td>
+            <td>tsl_phase30</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-05 12:40</td>
+            <td>2026-05-05 12:43</td>
+            <td>₹30.76</td>
+            <td>₹68.28</td>
+            <td class="profit">₹2,438.62</td>
+            <td>tsl_phase25</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-05 12:22</td>
+            <td>2026-05-05 12:24</td>
+            <td>₹30.66</td>
+            <td>₹71.12</td>
+            <td class="profit">₹2,629.98</td>
+            <td>tsl_phase27</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-05 11:19</td>
+            <td>2026-05-05 11:26</td>
+            <td>₹28.44</td>
+            <td>₹75.92</td>
+            <td class="profit">₹3,086.51</td>
+            <td>tsl_phase34</td>
+            <td>7</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-05 11:08</td>
+            <td>2026-05-05 11:14</td>
+            <td>₹21.40</td>
+            <td>₹69.97</td>
+            <td class="profit">₹3,156.92</td>
+            <td>tsl_phase46</td>
+            <td>6</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-05 10:02</td>
+            <td>2026-05-05 10:07</td>
+            <td>₹57.25</td>
+            <td>₹121.36</td>
+            <td class="profit">₹4,167.15</td>
+            <td>tsl_phase23</td>
+            <td>5</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-05 10:02</td>
+            <td>2026-05-05 10:07</td>
+            <td>₹57.25</td>
+            <td>₹121.36</td>
+            <td class="profit">₹4,167.15</td>
+            <td>tsl_phase23</td>
+            <td>5</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-05 09:45</td>
+            <td>2026-05-05 09:48</td>
+            <td>₹62.43</td>
+            <td>₹116.73</td>
+            <td class="profit">₹3,529.77</td>
+            <td>tsl_phase18</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-05 09:40</td>
+            <td>2026-05-05 09:42</td>
+            <td>₹60.84</td>
+            <td>₹128.97</td>
+            <td class="profit">₹4,428.50</td>
+            <td>tsl_phase23</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-05 09:30</td>
+            <td>2026-05-05 09:33</td>
+            <td>₹61.52</td>
+            <td>₹151.94</td>
+            <td class="profit">₹5,877.59</td>
+            <td>tsl_phase30</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-05 09:25</td>
+            <td>2026-05-05 09:27</td>
+            <td>₹65.55</td>
+            <td>₹158.62</td>
+            <td class="profit">₹6,049.62</td>
+            <td>tsl_phase29</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-04 13:17</td>
+            <td>2026-05-04 13:31</td>
+            <td>₹77.46</td>
+            <td>₹179.70</td>
+            <td class="profit">₹6,645.42</td>
+            <td>tsl_phase27</td>
+            <td>14</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-04 11:56</td>
+            <td>2026-05-04 12:05</td>
+            <td>₹71.96</td>
+            <td>₹73.39</td>
+            <td class="profit">₹185.80</td>
+            <td>tsl_phase1</td>
+            <td>9</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-04 11:38</td>
+            <td>2026-05-04 11:40</td>
+            <td>₹72.69</td>
+            <td>₹74.13</td>
+            <td class="profit">₹187.69</td>
+            <td>tsl_phase1</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-04 11:08</td>
+            <td>2026-05-04 11:09</td>
+            <td>₹64.41</td>
+            <td>₹57.98</td>
+            <td class="loss">₹-417.95</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-05-04 11:05</td>
+            <td>2026-05-04 11:09</td>
+            <td>₹42.94</td>
+            <td>₹43.79</td>
+            <td class="profit">₹165.52</td>
+            <td>tsl_phase1</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-05-04 10:55</td>
+            <td>2026-05-04 11:01</td>
+            <td>₹73.32</td>
+            <td>₹82.11</td>
+            <td class="profit">₹1,142.49</td>
+            <td>tsl_phase3</td>
+            <td>6</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-04 10:41</td>
+            <td>2026-05-04 10:43</td>
+            <td>₹104.40</td>
+            <td>₹94.10</td>
+            <td class="loss">₹-669.50</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-04 10:30</td>
+            <td>2026-05-04 10:40</td>
+            <td>₹101.39</td>
+            <td>₹113.55</td>
+            <td class="profit">₹790.19</td>
+            <td>tsl_phase3</td>
+            <td>10</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-04 10:30</td>
+            <td>2026-05-04 10:40</td>
+            <td>₹101.39</td>
+            <td>₹113.55</td>
+            <td class="profit">₹790.19</td>
+            <td>tsl_phase3</td>
+            <td>10</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-04 10:08</td>
+            <td>2026-05-04 10:11</td>
+            <td>₹105.65</td>
+            <td>₹95.52</td>
+            <td class="loss">₹-658.45</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-04 09:53</td>
+            <td>2026-05-04 10:07</td>
+            <td>₹100.51</td>
+            <td>₹122.61</td>
+            <td class="profit">₹1,436.64</td>
+            <td>tsl_phase5</td>
+            <td>14</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-04 09:39</td>
+            <td>2026-05-04 09:43</td>
+            <td>₹133.16</td>
+            <td>₹142.47</td>
+            <td class="profit">₹605.23</td>
+            <td>tsl_phase2</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-04 09:32</td>
+            <td>2026-05-04 09:41</td>
+            <td>₹114.27</td>
+            <td>₹103.29</td>
+            <td class="loss">₹-713.70</td>
+            <td>hard_sl</td>
+            <td>9</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-05-04 09:23</td>
+            <td>2026-05-04 09:26</td>
+            <td>₹133.19</td>
+            <td>₹120.53</td>
+            <td class="loss">₹-822.90</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-05-04 09:18</td>
+            <td>2026-05-04 09:19</td>
+            <td>₹180.53</td>
+            <td>₹163.07</td>
+            <td class="loss">₹-1,134.90</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-04-30 11:00</td>
+            <td>2026-04-30 11:01</td>
+            <td>₹109.74</td>
+            <td>₹105.21</td>
+            <td class="loss">₹-883.35</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-04-30 10:00</td>
+            <td>2026-04-30 10:01</td>
+            <td>₹170.86</td>
+            <td>₹163.40</td>
+            <td class="loss">₹-969.80</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-04-30 09:48</td>
+            <td>2026-04-30 09:49</td>
+            <td>₹220.03</td>
+            <td>₹210.76</td>
+            <td class="loss">₹-602.55</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-04-30 09:42</td>
+            <td>2026-04-30 09:43</td>
+            <td>₹231.68</td>
+            <td>₹221.49</td>
+            <td class="loss">₹-662.35</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-04-29 14:02</td>
+            <td>2026-04-29 14:13</td>
+            <td>₹197.00</td>
+            <td>₹299.43</td>
+            <td class="profit">₹6,657.95</td>
+            <td>tsl_phase11</td>
+            <td>11</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-04-29 12:14</td>
+            <td>2026-04-29 12:15</td>
+            <td>₹162.84</td>
+            <td>₹156.34</td>
+            <td class="loss">₹-845.00</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-04-29 11:21</td>
+            <td>2026-04-29 11:28</td>
+            <td>₹199.54</td>
+            <td>₹203.52</td>
+            <td class="profit">₹258.75</td>
+            <td>tsl_phase1</td>
+            <td>7</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-04-29 11:05</td>
+            <td>2026-04-29 11:06</td>
+            <td>₹142.94</td>
+            <td>₹137.73</td>
+            <td class="loss">₹-1,015.95</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-04-29 09:44</td>
+            <td>2026-04-29 09:47</td>
+            <td>₹226.52</td>
+            <td>₹231.04</td>
+            <td class="profit">₹293.83</td>
+            <td>tsl_phase1</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-04-29 09:23</td>
+            <td>2026-04-29 09:24</td>
+            <td>₹300.64</td>
+            <td>₹288.85</td>
+            <td class="loss">₹-766.35</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-04-29 09:18</td>
+            <td>2026-04-29 09:19</td>
+            <td>₹286.37</td>
+            <td>₹275.28</td>
+            <td class="loss">₹-720.85</td>
+            <td>hard_sl</td>
+            <td>1</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>GAMMA_SQUEEZE</td>
+            <td>CE</td>
+            <td>LOW</td>
+            <td>2026-04-28 14:30</td>
+            <td>2026-04-28 14:33</td>
+            <td>₹14.13</td>
+            <td>₹49.46</td>
+            <td class="profit">₹2,296.45</td>
+            <td>t2_target</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>GAMMA_SQUEEZE</td>
+            <td>CE</td>
+            <td>LOW</td>
+            <td>2026-04-28 13:56</td>
+            <td>2026-04-28 14:06</td>
+            <td>₹17.85</td>
+            <td>₹51.71</td>
+            <td class="profit">₹2,200.90</td>
+            <td>max_hold</td>
+            <td>10</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-04-28 13:30</td>
+            <td>2026-04-28 13:32</td>
+            <td>₹23.71</td>
+            <td>₹63.30</td>
+            <td class="profit">₹2,573.07</td>
+            <td>tsl_phase34</td>
+            <td>2</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>LOW</td>
+            <td>2026-04-28 11:11</td>
+            <td>2026-04-28 11:18</td>
+            <td>₹22.96</td>
+            <td>₹55.55</td>
+            <td class="profit">₹2,118.56</td>
+            <td>tsl_phase29</td>
+            <td>7</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-04-28 11:00</td>
+            <td>2026-04-28 11:05</td>
+            <td>₹12.68</td>
+            <td>₹49.70</td>
+            <td class="profit">₹4,812.03</td>
+            <td>tsl_phase59</td>
+            <td>5</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-04-28 09:45</td>
+            <td>2026-04-28 09:48</td>
+            <td>₹41.85</td>
+            <td>₹97.08</td>
+            <td class="profit">₹3,590.08</td>
+            <td>tsl_phase27</td>
+            <td>3</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>LOW</td>
+            <td>2026-04-27 14:34</td>
+            <td>2026-04-27 14:37</td>
+            <td>₹39.31</td>
+            <td>₹35.31</td>
+            <td class="loss">₹-780.00</td>
+            <td>hard_sl</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>LOW</td>
+            <td>2026-04-27 12:26</td>
+            <td>2026-04-27 12:29</td>
+            <td>₹45.43</td>
+            <td>₹48.60</td>
+            <td class="profit">₹412.11</td>
+            <td>tsl_phase2</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>LOW</td>
+            <td>2026-04-27 12:17</td>
+            <td>2026-04-27 12:22</td>
+            <td>₹37.98</td>
+            <td>₹34.05</td>
+            <td class="loss">₹-766.35</td>
+            <td>hard_sl</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-04-27 11:24</td>
+            <td>2026-04-27 11:27</td>
+            <td>₹81.03</td>
+            <td>₹90.74</td>
+            <td class="profit">₹631.38</td>
+            <td>tsl_phase3</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-04-27 11:15</td>
+            <td>2026-04-27 11:20</td>
+            <td>₹83.04</td>
+            <td>₹84.69</td>
+            <td class="profit">₹107.30</td>
+            <td>tsl_phase1</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-04-27 11:13</td>
+            <td>2026-04-27 11:20</td>
+            <td>₹77.75</td>
+            <td>₹83.18</td>
+            <td class="profit">₹353.11</td>
+            <td>tsl_phase2</td>
+            <td>7</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-04-27 11:07</td>
+            <td>2026-04-27 11:10</td>
+            <td>₹72.24</td>
+            <td>₹84.51</td>
+            <td class="profit">₹797.60</td>
+            <td>tsl_phase4</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>MEAN_REV</td>
+            <td>PE</td>
+            <td>TRENDING</td>
+            <td>2026-04-27 11:00</td>
+            <td>2026-04-27 11:10</td>
+            <td>₹40.58</td>
+            <td>₹63.70</td>
+            <td class="profit">₹1,502.84</td>
+            <td>tsl_phase12</td>
+            <td>10</td>
+            <td>✓</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-04-27 10:48</td>
+            <td>2026-04-27 10:56</td>
+            <td>₹70.63</td>
+            <td>₹82.63</td>
+            <td class="profit">₹779.81</td>
+            <td>tsl_phase4</td>
+            <td>8</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-04-27 10:29</td>
+            <td>2026-04-27 10:34</td>
+            <td>₹66.33</td>
+            <td>₹59.95</td>
+            <td class="loss">₹-414.70</td>
+            <td>hard_sl</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>EMA</td>
+            <td>CE</td>
+            <td>TRENDING</td>
+            <td>2026-04-27 10:15</td>
+            <td>2026-04-27 10:20</td>
+            <td>₹72.72</td>
+            <td>₹65.50</td>
+            <td class="loss">₹-469.30</td>
+            <td>hard_sl</td>
+            <td>5</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>ORB</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-04-27 09:49</td>
+            <td>2026-04-27 09:52</td>
+            <td>₹108.92</td>
+            <td>₹111.09</td>
+            <td class="profit">₹140.95</td>
+            <td>tsl_phase1</td>
+            <td>3</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-04-27 09:44</td>
+            <td>2026-04-27 09:46</td>
+            <td>₹135.73</td>
+            <td>₹145.22</td>
+            <td class="profit">₹616.92</td>
+            <td>tsl_phase2</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-04-27 09:32</td>
+            <td>2026-04-27 09:36</td>
+            <td>₹130.48</td>
+            <td>₹146.13</td>
+            <td class="profit">₹1,017.09</td>
+            <td>tsl_phase3</td>
+            <td>4</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>PE</td>
+            <td>SPIKE</td>
+            <td>2026-04-27 09:26</td>
+            <td>2026-04-27 09:28</td>
+            <td>₹149.53</td>
+            <td>₹135.17</td>
+            <td class="loss">₹-933.40</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr>
+        <tr>
+            <td>VWAP</td>
+            <td>CE</td>
+            <td>SPIKE</td>
+            <td>2026-04-27 09:20</td>
+            <td>2026-04-27 09:22</td>
+            <td>₹174.77</td>
+            <td>₹157.29</td>
+            <td class="loss">₹-1,136.20</td>
+            <td>hard_sl</td>
+            <td>2</td>
+            <td>–</td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Dhan Scalping Engine Backtester &nbsp;|&nbsp; Results are simulated using Black-Scholes option pricing
+</div>
+
+<script>
+const plotCfg = {responsive:true, displayModeBar:false};
+const paperBg = '#161921', plotBg = '#161921', fontClr = '#64748b';
+const baseLayout = {
+  paper_bgcolor:paperBg, plot_bgcolor:plotBg,
+  font:{color:fontClr, family:'Inter'},
+  margin:{t:10,r:10,b:40,l:60},
+  xaxis:{gridcolor:'#2a3044', zerolinecolor:'#2a3044'},
+  yaxis:{gridcolor:'#2a3044', zerolinecolor:'#2a3044'},
+};
+
+// Equity Curve
+Plotly.newPlot('equity-chart', [{
+  x: ["2026-04-27", "2026-04-28", "2026-04-29", "2026-04-30", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22"], y: [101859.16, 119450.25, 123312.63, 120194.58, 127726.35, 179716.95, 176384.75, 195335.0, 203820.06, 203369.11, 240717.33, 243164.89, 264134.22, 267348.39, 267946.88, 390916.09, 409025.69, 411208.76, 414379.23],
+  type:'scatter', mode:'lines', name:'Equity',
+  line:{color:'#6c63ff', width:2},
+  fill:'tozeroy', fillcolor:'rgba(108,99,255,0.08)'
+}], {...baseLayout, yaxis:{...baseLayout.yaxis, tickprefix:'₹', tickformat:',.0f'}}, plotCfg);
+
+// Daily P&L bar chart
+const dpnlColors = [1859.16, 17591.09, 3862.38, -3118.05, 7531.77, 51990.6, -3332.2, 18950.25, 8485.06, -450.95, 37348.22, 2447.56, 20969.33, 3214.17, 598.49, 122969.21, 18109.6, 2183.07, 3170.47].map(v => v >= 0 ? '#00d4aa' : '#ff6b6b');
+Plotly.newPlot('daily-chart', [{
+  x: ["2026-04-27", "2026-04-28", "2026-04-29", "2026-04-30", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22"], y: [1859.16, 17591.09, 3862.38, -3118.05, 7531.77, 51990.6, -3332.2, 18950.25, 8485.06, -450.95, 37348.22, 2447.56, 20969.33, 3214.17, 598.49, 122969.21, 18109.6, 2183.07, 3170.47],
+  type:'bar', name:'Daily P&L',
+  marker:{color: dpnlColors},
+}], {...baseLayout, yaxis:{...baseLayout.yaxis, tickprefix:'₹', tickformat:',.0f'}}, plotCfg);
+
+// Strategy P&L
+Plotly.newPlot('strat-pnl-chart', [{
+  x: ["EMA", "GAMMA_SQUEEZE", "MEAN_REV", "VWAP", "ORB"], y: [91817.2, 23264.15, 16409.98, 166679.81, 16208.09],
+  type:'bar', name:'P&L',
+  marker:{color: [91817.2, 23264.15, 16409.98, 166679.81, 16208.09].map(v => v >= 0 ? '#00d4aa' : '#ff6b6b')},
+}], {...baseLayout, yaxis:{...baseLayout.yaxis, tickprefix:'₹', tickformat:',.0f'}}, plotCfg);
+
+// Strategy Win Rate
+Plotly.newPlot('strat-win-chart', [{
+  x: ["EMA", "GAMMA_SQUEEZE", "MEAN_REV", "VWAP", "ORB"], y: [72.1, 100.0, 57.9, 57.5, 64.7],
+  type:'bar', name:'Win Rate',
+  marker:{color:'#6c63ff'},
+}], {...baseLayout, yaxis:{...baseLayout.yaxis, ticksuffix:'%', range:[0,100]}}, plotCfg);
+</script>
+</body>
+</html>
